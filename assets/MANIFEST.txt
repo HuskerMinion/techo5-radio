@@ -1,0 +1,93 @@
+# Required pre-rendered theme assets copied from art/<theme>/out/ into assets/<theme>/.
+# Format: <source> -> <destination>
+# Sync with: ./tools/sync-assets.sh
+
+# dial (10 files)
+art/dial/out/layout.json -> assets/dial/layout.json
+art/dial/out/bg_show5_idle.jpg -> assets/dial/bg_show5_idle.jpg
+art/dial/out/bg_show5_playing.jpg -> assets/dial/bg_show5_playing.jpg
+art/dial/out/bg_show8_idle.jpg -> assets/dial/bg_show8_idle.jpg
+art/dial/out/bg_show8_playing.jpg -> assets/dial/bg_show8_playing.jpg
+art/dial/out/bg_spot_idle.jpg -> assets/dial/bg_spot_idle.jpg
+art/dial/out/bg_spot_playing.jpg -> assets/dial/bg_spot_playing.jpg
+art/dial/out/needle_show5.png -> assets/dial/needle_show5.png
+art/dial/out/needle_show8.png -> assets/dial/needle_show8.png
+art/dial/out/needle_spot.png -> assets/dial/needle_spot.png
+
+# pushbutton (28 files)
+art/pushbutton/out/layout.json -> assets/pushbutton/layout.json
+art/pushbutton/out/bg_show5_idle.jpg -> assets/pushbutton/bg_show5_idle.jpg
+art/pushbutton/out/bg_show5_playing.jpg -> assets/pushbutton/bg_show5_playing.jpg
+art/pushbutton/out/bg_show8_idle.jpg -> assets/pushbutton/bg_show8_idle.jpg
+art/pushbutton/out/bg_show8_playing.jpg -> assets/pushbutton/bg_show8_playing.jpg
+art/pushbutton/out/bg_spot_idle.jpg -> assets/pushbutton/bg_spot_idle.jpg
+art/pushbutton/out/bg_spot_playing.jpg -> assets/pushbutton/bg_spot_playing.jpg
+art/pushbutton/out/needle_show5.png -> assets/pushbutton/needle_show5.png
+art/pushbutton/out/needle_show8.png -> assets/pushbutton/needle_show8.png
+art/pushbutton/out/needle_spot.png -> assets/pushbutton/needle_spot.png
+art/pushbutton/out/key_show5_1.png -> assets/pushbutton/key_show5_1.png
+art/pushbutton/out/key_show5_2.png -> assets/pushbutton/key_show5_2.png
+art/pushbutton/out/key_show5_3.png -> assets/pushbutton/key_show5_3.png
+art/pushbutton/out/key_show5_4.png -> assets/pushbutton/key_show5_4.png
+art/pushbutton/out/key_show5_5.png -> assets/pushbutton/key_show5_5.png
+art/pushbutton/out/key_show5_6.png -> assets/pushbutton/key_show5_6.png
+art/pushbutton/out/key_show8_1.png -> assets/pushbutton/key_show8_1.png
+art/pushbutton/out/key_show8_2.png -> assets/pushbutton/key_show8_2.png
+art/pushbutton/out/key_show8_3.png -> assets/pushbutton/key_show8_3.png
+art/pushbutton/out/key_show8_4.png -> assets/pushbutton/key_show8_4.png
+art/pushbutton/out/key_show8_5.png -> assets/pushbutton/key_show8_5.png
+art/pushbutton/out/key_show8_6.png -> assets/pushbutton/key_show8_6.png
+art/pushbutton/out/key_spot_1.png -> assets/pushbutton/key_spot_1.png
+art/pushbutton/out/key_spot_2.png -> assets/pushbutton/key_spot_2.png
+art/pushbutton/out/key_spot_3.png -> assets/pushbutton/key_spot_3.png
+art/pushbutton/out/key_spot_4.png -> assets/pushbutton/key_spot_4.png
+art/pushbutton/out/key_spot_5.png -> assets/pushbutton/key_spot_5.png
+art/pushbutton/out/key_spot_6.png -> assets/pushbutton/key_spot_6.png
+
+# jukebox (34 files; Spot A3, A4, A5 are omitted because layout.json marks visible:false)
+art/jukebox/out/layout.json -> assets/jukebox/layout.json
+art/jukebox/out/bg_show5_idle.jpg -> assets/jukebox/bg_show5_idle.jpg
+art/jukebox/out/bg_show5_playing.jpg -> assets/jukebox/bg_show5_playing.jpg
+art/jukebox/out/bg_show8_idle.jpg -> assets/jukebox/bg_show8_idle.jpg
+art/jukebox/out/bg_show8_playing.jpg -> assets/jukebox/bg_show8_playing.jpg
+art/jukebox/out/bg_spot_idle.jpg -> assets/jukebox/bg_spot_idle.jpg
+art/jukebox/out/bg_spot_playing.jpg -> assets/jukebox/bg_spot_playing.jpg
+art/jukebox/out/card_show5_A1.png -> assets/jukebox/card_show5_A1.png
+art/jukebox/out/card_show5_A2.png -> assets/jukebox/card_show5_A2.png
+art/jukebox/out/card_show5_A3.png -> assets/jukebox/card_show5_A3.png
+art/jukebox/out/card_show5_A4.png -> assets/jukebox/card_show5_A4.png
+art/jukebox/out/card_show5_A5.png -> assets/jukebox/card_show5_A5.png
+art/jukebox/out/card_show5_B1.png -> assets/jukebox/card_show5_B1.png
+art/jukebox/out/card_show5_B2.png -> assets/jukebox/card_show5_B2.png
+art/jukebox/out/card_show5_B3.png -> assets/jukebox/card_show5_B3.png
+art/jukebox/out/card_show5_B4.png -> assets/jukebox/card_show5_B4.png
+art/jukebox/out/card_show5_B5.png -> assets/jukebox/card_show5_B5.png
+art/jukebox/out/card_show8_A1.png -> assets/jukebox/card_show8_A1.png
+art/jukebox/out/card_show8_A2.png -> assets/jukebox/card_show8_A2.png
+art/jukebox/out/card_show8_A3.png -> assets/jukebox/card_show8_A3.png
+art/jukebox/out/card_show8_A4.png -> assets/jukebox/card_show8_A4.png
+art/jukebox/out/card_show8_A5.png -> assets/jukebox/card_show8_A5.png
+art/jukebox/out/card_show8_B1.png -> assets/jukebox/card_show8_B1.png
+art/jukebox/out/card_show8_B2.png -> assets/jukebox/card_show8_B2.png
+art/jukebox/out/card_show8_B3.png -> assets/jukebox/card_show8_B3.png
+art/jukebox/out/card_show8_B4.png -> assets/jukebox/card_show8_B4.png
+art/jukebox/out/card_show8_B5.png -> assets/jukebox/card_show8_B5.png
+art/jukebox/out/card_spot_A1.png -> assets/jukebox/card_spot_A1.png
+art/jukebox/out/card_spot_A2.png -> assets/jukebox/card_spot_A2.png
+art/jukebox/out/card_spot_B1.png -> assets/jukebox/card_spot_B1.png
+art/jukebox/out/card_spot_B2.png -> assets/jukebox/card_spot_B2.png
+art/jukebox/out/card_spot_B3.png -> assets/jukebox/card_spot_B3.png
+art/jukebox/out/card_spot_B4.png -> assets/jukebox/card_spot_B4.png
+art/jukebox/out/card_spot_B5.png -> assets/jukebox/card_spot_B5.png
+
+# treehouse (10 files)
+art/treehouse/out/layout.json -> assets/treehouse/layout.json
+art/treehouse/out/bg_show5_idle.jpg -> assets/treehouse/bg_show5_idle.jpg
+art/treehouse/out/bg_show5_playing.jpg -> assets/treehouse/bg_show5_playing.jpg
+art/treehouse/out/bg_show8_idle.jpg -> assets/treehouse/bg_show8_idle.jpg
+art/treehouse/out/bg_show8_playing.jpg -> assets/treehouse/bg_show8_playing.jpg
+art/treehouse/out/bg_spot_idle.jpg -> assets/treehouse/bg_spot_idle.jpg
+art/treehouse/out/bg_spot_playing.jpg -> assets/treehouse/bg_spot_playing.jpg
+art/treehouse/out/needle_show5.png -> assets/treehouse/needle_show5.png
+art/treehouse/out/needle_show8.png -> assets/treehouse/needle_show8.png
+art/treehouse/out/needle_spot.png -> assets/treehouse/needle_spot.png

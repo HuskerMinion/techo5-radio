@@ -1,0 +1,128 @@
+{
+ "show5": {
+  "res": [
+   960,
+   480
+  ],
+  "x88": 197.5,
+  "x108": 386.5,
+  "bg_idle": {
+   "file": "bg_show5_idle.jpg",
+   "quality": 86,
+   "bytes": 71503
+  },
+  "bg_playing": {
+   "file": "bg_show5_playing.jpg",
+   "quality": 86,
+   "bytes": 71993
+  },
+  "needle": {
+   "file": "needle_show5.png",
+   "sprite_size": [
+    23,
+    61
+   ],
+   "anchor_x": 7.5,
+   "top_y": 229,
+   "bytes": 2168
+  },
+  "station_list_box": [
+   552,
+   130,
+   867,
+   379
+  ],
+  "dial_window_box": [
+   167,
+   222,
+   417,
+   295
+  ]
+ },
+ "show8": {
+  "res": [
+   1280,
+   800
+  ],
+  "x88": 233.0,
+  "x108": 505.4,
+  "bg_idle": {
+   "file": "bg_show8_idle.jpg",
+   "quality": 86,
+   "bytes": 132724
+  },
+  "bg_playing": {
+   "file": "bg_show8_playing.jpg",
+   "quality": 86,
+   "bytes": 133861
+  },
+  "needle": {
+   "file": "needle_show8.png",
+   "sprite_size": [
+    32,
+    85
+   ],
+   "anchor_x": 11.0,
+   "top_y": 386,
+   "bytes": 2678
+  },
+  "station_list_box": [
+   742,
+   242,
+   1195,
+   599
+  ],
+  "dial_window_box": [
+   189,
+   373,
+   550,
+   479
+  ]
+ },
+ "spot": {
+  "res": [
+   480,
+   480
+  ],
+  "x88": 135.6,
+  "x108": 282.0,
+  "bg_idle": {
+   "file": "bg_spot_idle.jpg",
+   "quality": 86,
+   "bytes": 39520
+  },
+  "bg_playing": {
+   "file": "bg_spot_playing.jpg",
+   "quality": 86,
+   "bytes": 39724
+  },
+  "needle": {
+   "file": "needle_spot.png",
+   "sprite_size": [
+    19,
+    49
+   ],
+   "anchor_x": 6.6,
+   "top_y": 210,
+   "bytes": 1557
+  },
+  "station_list_box": [
+   110,
+   330,
+   370,
+   412
+  ],
+  "chalkboard_box": [
+   398,
+   138,
+   634,
+   324
+  ],
+  "dial_window_box": [
+   112,
+   205,
+   306,
+   262
+  ]
+ }
+}

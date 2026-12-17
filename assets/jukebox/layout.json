@@ -1,0 +1,440 @@
+{
+ "show5": {
+  "res": [
+   960,
+   480
+  ],
+  "bg_idle": {
+   "file": "bg_show5_idle.jpg",
+   "quality": 86,
+   "bytes": 77117
+  },
+  "bg_playing": {
+   "file": "bg_show5_playing.jpg",
+   "quality": 86,
+   "bytes": 78412
+  },
+  "cards": [
+   {
+    "station": 1,
+    "label": "A1",
+    "file": "card_show5_A1.png",
+    "box": [
+     185,
+     243,
+     298,
+     287
+    ],
+    "bytes": 8081
+   },
+   {
+    "station": 2,
+    "label": "A2",
+    "file": "card_show5_A2.png",
+    "box": [
+     185,
+     285,
+     298,
+     328
+    ],
+    "bytes": 7847
+   },
+   {
+    "station": 3,
+    "label": "A3",
+    "file": "card_show5_A3.png",
+    "box": [
+     185,
+     327,
+     298,
+     370
+    ],
+    "bytes": 7905
+   },
+   {
+    "station": 4,
+    "label": "A4",
+    "file": "card_show5_A4.png",
+    "box": [
+     185,
+     369,
+     298,
+     412
+    ],
+    "bytes": 7894
+   },
+   {
+    "station": 5,
+    "label": "A5",
+    "file": "card_show5_A5.png",
+    "box": [
+     185,
+     411,
+     298,
+     454
+    ],
+    "bytes": 7831
+   },
+   {
+    "station": 6,
+    "label": "B1",
+    "file": "card_show5_B1.png",
+    "box": [
+     301,
+     243,
+     414,
+     287
+    ],
+    "bytes": 8167
+   },
+   {
+    "station": 7,
+    "label": "B2",
+    "file": "card_show5_B2.png",
+    "box": [
+     301,
+     285,
+     414,
+     328
+    ],
+    "bytes": 7912
+   },
+   {
+    "station": 8,
+    "label": "B3",
+    "file": "card_show5_B3.png",
+    "box": [
+     301,
+     327,
+     414,
+     370
+    ],
+    "bytes": 7921
+   },
+   {
+    "station": 9,
+    "label": "B4",
+    "file": "card_show5_B4.png",
+    "box": [
+     301,
+     369,
+     414,
+     412
+    ],
+    "bytes": 7945
+   },
+   {
+    "station": 10,
+    "label": "B5",
+    "file": "card_show5_B5.png",
+    "box": [
+     301,
+     411,
+     414,
+     454
+    ],
+    "bytes": 7884
+   }
+  ],
+  "station_list_box": [
+   469,
+   240,
+   778,
+   458
+  ],
+  "title_window_box": [
+   182,
+   240,
+   416,
+   458
+  ],
+  "card_mapping": "station N = the Nth saved station = card N in the order A1..A5, B1..B5; when station N is playing, paste card_<size>_<label>.png at cards[N-1].box (top-left x0,y0) over bg_<size>_playing.jpg; none in idle; cards marked visible=false are off screen for that size"
+ },
+ "show8": {
+  "res": [
+   1280,
+   800
+  ],
+  "bg_idle": {
+   "file": "bg_show8_idle.jpg",
+   "quality": 86,
+   "bytes": 158576
+  },
+  "bg_playing": {
+   "file": "bg_show8_playing.jpg",
+   "quality": 86,
+   "bytes": 160259
+  },
+  "cards": [
+   {
+    "station": 1,
+    "label": "A1",
+    "file": "card_show8_A1.png",
+    "box": [
+     215,
+     380,
+     377,
+     441
+    ],
+    "bytes": 15522
+   },
+   {
+    "station": 2,
+    "label": "A2",
+    "file": "card_show8_A2.png",
+    "box": [
+     215,
+     440,
+     377,
+     502
+    ],
+    "bytes": 15578
+   },
+   {
+    "station": 3,
+    "label": "A3",
+    "file": "card_show8_A3.png",
+    "box": [
+     215,
+     500,
+     377,
+     562
+    ],
+    "bytes": 15543
+   },
+   {
+    "station": 4,
+    "label": "A4",
+    "file": "card_show8_A4.png",
+    "box": [
+     215,
+     561,
+     377,
+     622
+    ],
+    "bytes": 15317
+   },
+   {
+    "station": 5,
+    "label": "A5",
+    "file": "card_show8_A5.png",
+    "box": [
+     215,
+     621,
+     377,
+     683
+    ],
+    "bytes": 15518
+   },
+   {
+    "station": 6,
+    "label": "B1",
+    "file": "card_show8_B1.png",
+    "box": [
+     382,
+     380,
+     544,
+     441
+    ],
+    "bytes": 15433
+   },
+   {
+    "station": 7,
+    "label": "B2",
+    "file": "card_show8_B2.png",
+    "box": [
+     382,
+     440,
+     544,
+     502
+    ],
+    "bytes": 15269
+   },
+   {
+    "station": 8,
+    "label": "B3",
+    "file": "card_show8_B3.png",
+    "box": [
+     382,
+     500,
+     544,
+     562
+    ],
+    "bytes": 15474
+   },
+   {
+    "station": 9,
+    "label": "B4",
+    "file": "card_show8_B4.png",
+    "box": [
+     382,
+     561,
+     544,
+     622
+    ],
+    "bytes": 15405
+   },
+   {
+    "station": 10,
+    "label": "B5",
+    "file": "card_show8_B5.png",
+    "box": [
+     382,
+     621,
+     544,
+     683
+    ],
+    "bytes": 15416
+   }
+  ],
+  "station_list_box": [
+   625,
+   374,
+   1069,
+   688
+  ],
+  "title_window_box": [
+   211,
+   374,
+   548,
+   688
+  ],
+  "card_mapping": "station N = the Nth saved station = card N in the order A1..A5, B1..B5; when station N is playing, paste card_<size>_<label>.png at cards[N-1].box (top-left x0,y0) over bg_<size>_playing.jpg; none in idle; cards marked visible=false are off screen for that size"
+ },
+ "spot": {
+  "res": [
+   480,
+   480
+  ],
+  "bg_idle": {
+   "file": "bg_spot_idle.jpg",
+   "quality": 86,
+   "bytes": 41809
+  },
+  "bg_playing": {
+   "file": "bg_spot_playing.jpg",
+   "quality": 86,
+   "bytes": 42185
+  },
+  "cards": [
+   {
+    "station": 1,
+    "label": "A1",
+    "file": "card_spot_A1.png",
+    "box": [
+     12,
+     212,
+     99,
+     245
+    ],
+    "bytes": 4856
+   },
+   {
+    "station": 2,
+    "label": "A2",
+    "file": "card_spot_A2.png",
+    "box": [
+     12,
+     244,
+     99,
+     278
+    ],
+    "bytes": 4936
+   },
+   {
+    "station": 3,
+    "label": "A3",
+    "visible": false
+   },
+   {
+    "station": 4,
+    "label": "A4",
+    "visible": false
+   },
+   {
+    "station": 5,
+    "label": "A5",
+    "visible": false
+   },
+   {
+    "station": 6,
+    "label": "B1",
+    "file": "card_spot_B1.png",
+    "box": [
+     102,
+     212,
+     189,
+     245
+    ],
+    "bytes": 4956
+   },
+   {
+    "station": 7,
+    "label": "B2",
+    "file": "card_spot_B2.png",
+    "box": [
+     102,
+     244,
+     189,
+     278
+    ],
+    "bytes": 5039
+   },
+   {
+    "station": 8,
+    "label": "B3",
+    "file": "card_spot_B3.png",
+    "box": [
+     102,
+     276,
+     189,
+     310
+    ],
+    "bytes": 5064
+   },
+   {
+    "station": 9,
+    "label": "B4",
+    "file": "card_spot_B4.png",
+    "box": [
+     102,
+     309,
+     189,
+     342
+    ],
+    "bytes": 4881
+   },
+   {
+    "station": 10,
+    "label": "B5",
+    "file": "card_spot_B5.png",
+    "box": [
+     102,
+     341,
+     189,
+     375
+    ],
+    "bytes": 5026
+   }
+  ],
+  "station_list_box": [
+   110,
+   330,
+   370,
+   412
+  ],
+  "grille_box": [
+   232,
+   209,
+   470,
+   378
+  ],
+  "title_window_box": [
+   10,
+   209,
+   190,
+   378
+  ],
+  "card_mapping": "station N = the Nth saved station = card N in the order A1..A5, B1..B5; when station N is playing, paste card_<size>_<label>.png at cards[N-1].box (top-left x0,y0) over bg_<size>_playing.jpg; none in idle; cards marked visible=false are off screen for that size"
+ }
+}

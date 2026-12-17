@@ -1,0 +1,136 @@
+{
+  "id": "techo5-radio",
+  "version": "0.1.0",
+  "command": ["techo5-radio"],
+  "ports": [],
+  "root": false,
+  "memory_mb": 32,
+  "api": 1,
+  "looks": true,
+  "capabilities": ["commands", "library.read", "media", "radio.control", "screen", "screen.face", "settings"],
+  "face": {
+    "time": true
+  },
+  "libraries": [
+    {
+      "id": "themes",
+      "for": "Custom radio themes (theme.json and PNG or JPEG images)"
+    }
+  ],
+  "commands": [
+    {
+      "name": "play",
+      "args": {
+        "station": {
+          "type": "string",
+          "max": 64,
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "stop"
+    }
+  ],
+  "settings": {
+    "fields": [
+      {
+        "key": "theme",
+        "label": "Theme (dial, pushbutton, jukebox, treehouse, or user folder)",
+        "type": "string",
+        "max": 64
+      },
+      {
+        "key": "station_1_name",
+        "label": "Station 1 name",
+        "type": "string",
+        "max": 40
+      },
+      {
+        "key": "station_1_url",
+        "label": "Station 1 stream URL",
+        "type": "string",
+        "max": 1024
+      },
+      {
+        "key": "station_1_dial",
+        "label": "Station 1 dial position (FM 88.0-108.0; optional)",
+        "type": "string",
+        "max": 16
+      },
+      {
+        "key": "station_2_name",
+        "label": "Station 2 name",
+        "type": "string",
+        "max": 40
+      },
+      {
+        "key": "station_2_url",
+        "label": "Station 2 stream URL",
+        "type": "string",
+        "max": 1024
+      },
+      {
+        "key": "station_2_dial",
+        "label": "Station 2 dial position (FM 88.0-108.0; optional)",
+        "type": "string",
+        "max": 16
+      },
+      {
+        "key": "station_3_name",
+        "label": "Station 3 name",
+        "type": "string",
+        "max": 40
+      },
+      {
+        "key": "station_3_url",
+        "label": "Station 3 stream URL",
+        "type": "string",
+        "max": 1024
+      },
+      {
+        "key": "station_3_dial",
+        "label": "Station 3 dial position (FM 88.0-108.0; optional)",
+        "type": "string",
+        "max": 16
+      },
+      {
+        "key": "station_4_name",
+        "label": "Station 4 name",
+        "type": "string",
+        "max": 40
+      },
+      {
+        "key": "station_4_url",
+        "label": "Station 4 stream URL",
+        "type": "string",
+        "max": 1024
+      },
+      {
+        "key": "station_4_dial",
+        "label": "Station 4 dial position (FM 88.0-108.0; optional)",
+        "type": "string",
+        "max": 16
+      },
+      {
+        "key": "station_5_name",
+        "label": "Station 5 name",
+        "type": "string",
+        "max": 40
+      },
+      {
+        "key": "station_5_url",
+        "label": "Station 5 stream URL",
+        "type": "string",
+        "max": 1024
+      },
+      {
+        "key": "station_5_dial",
+        "label": "Station 5 dial position (FM 88.0-108.0; optional)",
+        "type": "string",
+        "max": 16
+      }
+    ],
+    "test": true
+  }
+}

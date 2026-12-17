@@ -1,0 +1,77 @@
+{
+ "show5": {
+  "res": [
+   960,
+   480
+  ],
+  "x88": 164.1,
+  "x108": 795.9,
+  "bg_idle": {
+   "quality": 86,
+   "bytes": 75045
+  },
+  "bg_playing": {
+   "quality": 86,
+   "bytes": 78071
+  },
+  "needle": {
+   "sprite_size": [
+    21,
+    109
+   ],
+   "anchor_x": 12.1,
+   "top_y": 93,
+   "bytes": 2626
+  }
+ },
+ "show8": {
+  "res": [
+   1280,
+   800
+  ],
+  "x88": 218.7,
+  "x108": 1061.3,
+  "bg_idle": {
+   "quality": 86,
+   "bytes": 138064
+  },
+  "bg_playing": {
+   "quality": 86,
+   "bytes": 142150
+  },
+  "needle": {
+   "sprite_size": [
+    26,
+    144
+   ],
+   "anchor_x": 14.7,
+   "top_y": 228,
+   "bytes": 3603
+  }
+ },
+ "spot": {
+  "res": [
+   480,
+   480
+  ],
+  "x88": 54.0,
+  "x108": 426.0,
+  "bg_idle": {
+   "quality": 86,
+   "bytes": 33010
+  },
+  "bg_playing": {
+   "quality": 86,
+   "bytes": 33982
+  },
+  "needle": {
+   "sprite_size": [
+    14,
+    67
+   ],
+   "anchor_x": 8.0,
+   "top_y": 169,
+   "bytes": 1631
+  }
+ }
+}

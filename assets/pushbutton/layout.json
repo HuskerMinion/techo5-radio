@@ -1,0 +1,284 @@
+{
+ "show5": {
+  "res": [
+   960,
+   480
+  ],
+  "x88": 164.1,
+  "x108": 795.9,
+  "bg_idle": {
+   "quality": 86,
+   "bytes": 87930
+  },
+  "bg_playing": {
+   "quality": 86,
+   "bytes": 92697
+  },
+  "needle": {
+   "sprite_size": [
+    28,
+    110
+   ],
+   "anchor_x": 12.1,
+   "top_y": 93,
+   "bytes": 3561
+  },
+  "keys": [
+   {
+    "key": 1,
+    "file": "key_show5_1.png",
+    "box": [
+     69,
+     296,
+     131,
+     388
+    ],
+    "bytes": 9042
+   },
+   {
+    "key": 2,
+    "file": "key_show5_2.png",
+    "box": [
+     130,
+     296,
+     192,
+     388
+    ],
+    "bytes": 8722
+   },
+   {
+    "key": 3,
+    "file": "key_show5_3.png",
+    "box": [
+     191,
+     296,
+     253,
+     388
+    ],
+    "bytes": 8691
+   },
+   {
+    "key": 4,
+    "file": "key_show5_4.png",
+    "box": [
+     252,
+     296,
+     314,
+     388
+    ],
+    "bytes": 8789
+   },
+   {
+    "key": 5,
+    "file": "key_show5_5.png",
+    "box": [
+     313,
+     296,
+     375,
+     388
+    ],
+    "bytes": 8746
+   },
+   {
+    "key": 6,
+    "file": "key_show5_6.png",
+    "box": [
+     374,
+     296,
+     437,
+     388
+    ],
+    "bytes": 8612
+   }
+  ],
+  "key_mapping": "key N = preset N = the Nth saved station in the list order; when the playing station is preset N, paste key_<size>_N.png at keys[N-1].box (top-left x0,y0) over bg_<size>_playing.jpg; no key is pressed when the playing station is not one of the first six, and none in idle"
+ },
+ "show8": {
+  "res": [
+   1280,
+   800
+  ],
+  "x88": 218.7,
+  "x108": 1061.3,
+  "bg_idle": {
+   "quality": 86,
+   "bytes": 164922
+  },
+  "bg_playing": {
+   "quality": 86,
+   "bytes": 171250
+  },
+  "needle": {
+   "sprite_size": [
+    37,
+    145
+   ],
+   "anchor_x": 15.7,
+   "top_y": 228,
+   "bytes": 4922
+  },
+  "keys": [
+   {
+    "key": 1,
+    "file": "key_show8_1.png",
+    "box": [
+     92,
+     498,
+     174,
+     621
+    ],
+    "bytes": 15078
+   },
+   {
+    "key": 2,
+    "file": "key_show8_2.png",
+    "box": [
+     173,
+     498,
+     256,
+     621
+    ],
+    "bytes": 14980
+   },
+   {
+    "key": 3,
+    "file": "key_show8_3.png",
+    "box": [
+     255,
+     498,
+     337,
+     621
+    ],
+    "bytes": 14630
+   },
+   {
+    "key": 4,
+    "file": "key_show8_4.png",
+    "box": [
+     336,
+     498,
+     419,
+     621
+    ],
+    "bytes": 14861
+   },
+   {
+    "key": 5,
+    "file": "key_show8_5.png",
+    "box": [
+     418,
+     498,
+     500,
+     621
+    ],
+    "bytes": 14785
+   },
+   {
+    "key": 6,
+    "file": "key_show8_6.png",
+    "box": [
+     499,
+     498,
+     582,
+     621
+    ],
+    "bytes": 14617
+   }
+  ],
+  "key_mapping": "key N = preset N = the Nth saved station in the list order; when the playing station is preset N, paste key_<size>_N.png at keys[N-1].box (top-left x0,y0) over bg_<size>_playing.jpg; no key is pressed when the playing station is not one of the first six, and none in idle"
+ },
+ "spot": {
+  "res": [
+   480,
+   480
+  ],
+  "x88": 85.0,
+  "x108": 444.3,
+  "bg_idle": {
+   "quality": 86,
+   "bytes": 36775
+  },
+  "bg_playing": {
+   "quality": 86,
+   "bytes": 38487
+  },
+  "needle": {
+   "sprite_size": [
+    18,
+    65
+   ],
+   "anchor_x": 8.0,
+   "top_y": 155,
+   "bytes": 2394
+  },
+  "keys": [
+   {
+    "key": 1,
+    "file": "key_spot_1.png",
+    "box": [
+     31,
+     272,
+     66,
+     325
+    ],
+    "bytes": 3230
+   },
+   {
+    "key": 2,
+    "file": "key_spot_2.png",
+    "box": [
+     65,
+     272,
+     101,
+     325
+    ],
+    "bytes": 3326
+   },
+   {
+    "key": 3,
+    "file": "key_spot_3.png",
+    "box": [
+     100,
+     272,
+     136,
+     325
+    ],
+    "bytes": 3278
+   },
+   {
+    "key": 4,
+    "file": "key_spot_4.png",
+    "box": [
+     135,
+     272,
+     171,
+     325
+    ],
+    "bytes": 3322
+   },
+   {
+    "key": 5,
+    "file": "key_spot_5.png",
+    "box": [
+     170,
+     272,
+     206,
+     325
+    ],
+    "bytes": 3195
+   },
+   {
+    "key": 6,
+    "file": "key_spot_6.png",
+    "box": [
+     205,
+     272,
+     241,
+     325
+    ],
+    "bytes": 3177
+   }
+  ],
+  "key_mapping": "key N = preset N = the Nth saved station in the list order; when the playing station is preset N, paste key_<size>_N.png at keys[N-1].box (top-left x0,y0) over bg_<size>_playing.jpg; no key is pressed when the playing station is not one of the first six, and none in idle"
+ }
+}

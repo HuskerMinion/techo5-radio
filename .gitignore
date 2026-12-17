@@ -1,0 +1,16 @@
+techo5-radio
+techo5-radio-*
+*.png
+!assets/
+!assets/**
+!assets/**/*.png
+bin/
+ref/
+art/*/.venv/
+art/*/tex/
+art/*/*.blend
+art/*/*.blend1
+art/*/out/
+__pycache__/
+art/c64/
+art/car/
