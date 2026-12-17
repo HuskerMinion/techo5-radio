@@ -189,7 +189,7 @@ Install **Radio** (`techo5-radio`) from TECHO5's add-on catalog on the device's 
 - **Manifest features:** `"looks": true`, `"face": {"time": true}`, library use `"themes"`
 - **Catalog requires:** `api1`, `screen1`, `face1`, `look1`, `radio1`, `library1`
 - **Resources:** a memory budget of 32 MB (`memory_mb`; it uses about 6-11 MB with the built-in
-  themes and about 20 MB at most while loading a large user theme), unprivileged (`root: false`),
+  themes and about 24 MB at most while loading a large user theme, needle included), unprivileged (`root: false`),
   no open ports. It keeps no files of its own: the only flash writes are a few lines in its own
   bounded log (a start line, and a line when something fails), and the settings, which the daemon
   saves when you press **Save**.

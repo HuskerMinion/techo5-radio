@@ -579,9 +579,9 @@ func validateUserNeedle(n *userThemeNeedle) error {
 			return fmt.Errorf("needle.%s needs x88, x108, and y", sizeKey)
 		case *sc.X88 >= *sc.X108:
 			return fmt.Errorf("needle.%s x88 (%d) must be left of x108 (%d)", sizeKey, *sc.X88, *sc.X108)
-		case *sc.X88 < 0 || *sc.X108 > res[0]:
-			return fmt.Errorf("needle.%s x88 and x108 must be inside the %dx%d screen (0 to %d)",
-				sizeKey, res[0], res[1], res[0])
+		case *sc.X88 < 0 || *sc.X108 >= res[0]:
+			return fmt.Errorf("needle.%s x88 and x108 must be pixel columns of the %dx%d screen (0 to %d)",
+				sizeKey, res[0], res[1], res[0]-1)
 		case *sc.Y < 0 || *sc.Y >= res[1]:
 			return fmt.Errorf("needle.%s y (%d) must be inside the %dx%d screen (0 to %d)",
 				sizeKey, *sc.Y, res[0], res[1], res[1]-1)
@@ -598,8 +598,8 @@ func placeUserNeedle(n *userThemeNeedle, sizeKey string, w, h int) (*loadedNeedl
 	anchor := w / 2
 	if n.AnchorX != nil {
 		anchor = *n.AnchorX
-		if anchor > w {
-			return nil, fmt.Errorf("needle.anchor_x %d is past the needle picture's width (%d)", anchor, w)
+		if anchor >= w {
+			return nil, fmt.Errorf("needle.anchor_x %d is not a pixel column of the needle picture (0 to %d)", anchor, w-1)
 		}
 	}
 	ln := &loadedNeedle{Res: res, X88: *sc.X88, X108: *sc.X108, Y: *sc.Y, AnchorX: anchor, W: w, H: h}
