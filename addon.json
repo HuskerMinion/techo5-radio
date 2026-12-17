@@ -1,6 +1,6 @@
 {
   "id": "techo5-radio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "command": ["techo5-radio"],
   "ports": [],
   "root": false,

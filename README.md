@@ -42,6 +42,7 @@ themes/
     bg.png
     on_air.png
     standby.png
+    needle.png
 ```
 
 ### Example `theme.json`
@@ -64,6 +65,13 @@ themes/
     "background": "bg.png",
     "playing": "on_air.png",
     "idle": "standby.png"
+  },
+  "needle": {
+    "image": "needle.png",
+    "anchor_x": 7,
+    "show5": {"x88": 255, "x108": 705, "y": 289},
+    "show8": {"x88": 340, "x108": 940, "y": 465},
+    "spot": {"x88": 60, "x108": 420, "y": 279}
   }
 }
 ```
@@ -85,12 +93,72 @@ themes/
   `.png`, `.jpg`, or `.jpeg` only, for up to 4 roles: `background` (full-screen cover backdrop),
   `header` (static banner/artwork), `playing` (shown when playing or buffering), and `idle` (shown
   when stopped).
+- **`needle`** *(optional)*: a tuning needle that moves along an FM scale painted on your background,
+  the way the built-in Retro Dial's needle does (see [Adding a tuning needle](#adding-a-tuning-needle)).
 - **Strict limits:** `theme.json` <= 16 KB (unknown fields are rejected), at most 16 files in a
-  theme folder, each image <= 256 KB encoded and <= `1280x800` pixels, and all images in the theme
-  combined <= `8 MB` decoded in RAM.
+  theme folder, each image (the needle included) <= 256 KB encoded and <= `1280x800` pixels, and all
+  images in the theme combined <= `8 MB` decoded in RAM.
 - **Safe fallback:** If the library is unreachable, the folder is missing, or any validation check
   fails, the add-on logs the exact reason, reports it in **Test** (and on the idle status line),
   and falls back cleanly to the built-in **Retro Dial Radio** theme.
+
+### Adding a tuning needle
+
+Paint an FM scale (`88` to `108`, left to right, in a straight line) into your background, save the
+needle as its own small picture (a transparent PNG works best), and tell the add-on where the scale
+sits on each screen size. The needle then moves to the playing station's place on the dial (its
+`station_N_dial` setting, a frequency in its name such as `KEXP 90.3`, or a free spot picked for it,
+exactly as on the built-in dial) and parks at `88.0` when nothing is playing. Changing stations only
+moves the needle; no picture is sent again.
+
+```json
+"needle": {
+  "image": "needle.png",
+  "anchor_x": 7,
+  "show5": {"x88": 255, "x108": 705, "y": 289},
+  "show8": {"x88": 340, "x108": 940, "y": 465},
+  "spot": {"x88": 60, "x108": 420, "y": 279}
+}
+```
+
+- **`image`** *(required)*: the needle picture, a plain `.png`, `.jpg`, or `.jpeg` file name in the
+  theme folder, under the same limits as the other images (it counts toward the 16 files and the
+  `8 MB` budget). It is drawn at its own pixel size, one picture for every screen size.
+- **`show5`**, **`show8`**, **`spot`**: where the scale sits on each screen, in whole pixels of that
+  screen: Echo Show 5 `960x480`, Echo Show 8 `1280x800`, Echo Spot `480x480`. Each block needs all
+  three numbers:
+  - `x88`: the x position of the `88` mark,
+  - `x108`: the x position of the `108` mark (to the right of `x88`),
+  - `y`: where the needle's top edge goes.
+
+  Leave out a size you have not calibrated: on that screen the theme works without a needle, and
+  **Test** says so. The Skylight Calendar uses the `show8` numbers (its wider screen may put the
+  needle slightly off your marks).
+- **`anchor_x`** *(optional)*: which column of the needle picture points at the frequency, counted
+  in pixels from its left edge. Leave it out for the middle (half the picture's width).
+
+**Finding the numbers.** Your background is scaled to cover the whole screen and cropped evenly at
+the edges that do not fit, so measure on a copy at the screen's own size:
+
+1. In an image editor (GIMP, Krita, Paint.NET, Photoshop, or anything that shows the pointer's pixel
+   position), scale a copy of the background until it covers the screen, then crop the middle to
+   the screen size. A `1280x800` picture becomes `960x600` cropped to `960x480` for the Echo Show 5
+   (60 px off the top and bottom), stays as it is for the Echo Show 8, and becomes `768x480` cropped
+   to `480x480` for the Echo Spot (144 px off each side). If you painted a background at the
+   screen's size, use it as is.
+2. Point at the `88` mark and read its x: that is `x88`. Do the same at the `108` mark for `x108`.
+3. Pick the y where the needle's top should sit, usually the top of the scale.
+4. Repeat for each screen size you want a needle on, then press **Test**.
+
+**What is checked.** `x88` must be left of `x108`, all numbers inside the screen, and the needle
+picture must stay on screen at every position from `88.0` to `108.0`. Across that whole path it
+must also stay clear of the device's own areas, the status pill (top center on the Shows) and the
+small clock (top left on the Shows, top center on the Spot), and inside the Spot's circle. A needle
+that breaks any of these makes the theme fall back to **Retro Dial Radio**, with the reason in
+**Test** (for example `needle.show8 fails display validation between 88.0 and 108.0: bad_request:
+slot "slot_needle" overlaps the device's status pill`). The needle is drawn under the station name,
+the track line, and the station buttons, whose places come from your `layout`, so paint the scale
+where your layout leaves the background showing.
 
 ## Stations
 
@@ -218,7 +286,7 @@ re-rendering artwork under `art/<theme>/out/`, sync the needed runtime files int
 
 Run the unit tests (including all four built-in themes across all three screen sizes, needle
 placement formula, preset key and jukebox card mapping, removed-theme fallback, user theme
-loading/fallback, and the wire-level fake daemon test):
+loading/fallback, user theme needles, and the wire-level fake daemon test):
 
 ```
 go test -race ./...

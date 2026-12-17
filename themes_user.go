@@ -31,7 +31,7 @@ const (
 	maxThemeJSONBytes      = 16 << 10
 	maxUserThemeFolders    = 32
 	maxUserThemeFiles      = 16
-	maxUserThemeImageCount = 4
+	maxUserThemeImageCount = 5
 	maxThemeNameRunes      = 40
 )
 
@@ -44,6 +44,70 @@ type userThemeConfig struct {
 	Colors    userThemeColors     `json:"colors,omitempty"`
 	TextSizes userThemeTextSizes  `json:"text_sizes,omitempty"`
 	Images    userThemeImageSlots `json:"images,omitempty"`
+	Needle    *userThemeNeedle    `json:"needle,omitempty"`
+}
+
+// userThemeNeedle is a theme's own tuning needle: a picture moved along the theme's FM scale the way
+// the built-in dial's needle is, calibrated per screen size by where 88 and 108 sit on the art.
+type userThemeNeedle struct {
+	Image   string           `json:"image"`
+	Show5   *userNeedleScale `json:"show5,omitempty"`
+	Show8   *userNeedleScale `json:"show8,omitempty"`
+	Spot    *userNeedleScale `json:"spot,omitempty"`
+	AnchorX *int             `json:"anchor_x,omitempty"`
+}
+
+// userNeedleScale is where the FM scale sits on one screen size, in pixels of that screen.
+type userNeedleScale struct {
+	X88  *int `json:"x88"`
+	X108 *int `json:"x108"`
+	Y    *int `json:"y"`
+}
+
+func (n *userThemeNeedle) scaleFor(sizeKey string) *userNeedleScale {
+	switch sizeKey {
+	case "show5":
+		return n.Show5
+	case "show8":
+		return n.Show8
+	case "spot":
+		return n.Spot
+	}
+	return nil
+}
+
+// userThemeScreenRes is the pixel size a user theme's needle numbers are measured in for each
+// screen size: the size the built-in art is rendered at.
+var userThemeScreenRes = map[string][2]int{
+	"show5": {960, 480},
+	"show8": {1280, 800},
+	"spot":  {480, 480},
+}
+
+// loadedNeedle is a user theme's needle placed for the current screen size, in that size's pixels.
+type loadedNeedle struct {
+	Res       [2]int
+	X88, X108 int
+	Y         int
+	AnchorX   int
+	W, H      int
+}
+
+// box returns the needle's [x, y, w, h] canvas box at freqMHz: x(f) = x88 + (f-88)/20*(x108-x88) - anchor_x.
+func (n *loadedNeedle) box(freqMHz float64) [4]float64 {
+	f := clampDialMHz(freqMHz)
+	w, h := float64(n.Res[0]), float64(n.Res[1])
+	x := float64(n.X88) + (f-dialMinMHz)/dialSpanMHz*float64(n.X108-n.X88) - float64(n.AnchorX)
+	return [4]float64{x / w, float64(n.Y) / h, float64(n.W) / w, float64(n.H) / h}
+}
+
+// sweep returns the box the needle covers on its way from 88.0 to 108.0, which holds the needle's
+// box at every frequency.
+func (n *loadedNeedle) sweep() [4]float64 {
+	w, h := float64(n.Res[0]), float64(n.Res[1])
+	left := float64(n.X88 - n.AnchorX)
+	right := float64(n.X108 - n.AnchorX + n.W)
+	return [4]float64{left / w, float64(n.Y) / h, (right - left) / w, float64(n.H) / h}
 }
 
 type userThemeColors struct {
@@ -82,6 +146,23 @@ type loadedUserTheme struct {
 	HeaderName  string
 	PlayingName string
 	IdleName    string
+	NeedleName  string
+
+	// Needle is the theme's needle placed for this screen size; nil when the theme has none or has
+	// no block for this size (NeedleSkipped).
+	Needle        *loadedNeedle
+	NeedleSkipped string
+}
+
+// needleNote describes the theme's needle on this screen for the Test answer.
+func (u *loadedUserTheme) needleNote() string {
+	switch {
+	case u.Needle != nil:
+		return " with its tuning needle"
+	case u.NeedleSkipped != "":
+		return fmt.Sprintf(" (its needle has no %s block, so no needle is drawn on this screen)", u.NeedleSkipped)
+	}
+	return ""
 }
 
 func (u *loadedUserTheme) displayName() string {
@@ -111,6 +192,16 @@ func (u *loadedUserTheme) activePanelImage(np nowPlayingView) string {
 }
 
 func (u *loadedUserTheme) buildScene(spec ScreenSpec, stations []Station, np nowPlayingView) addonapi.Block {
+	if u.Needle == nil {
+		return u.sceneWithNeedle(spec, stations, np, nil)
+	}
+	nb := u.Needle.box(dialNeedleMHz(stations, np))
+	return u.sceneWithNeedle(spec, stations, np, &nb)
+}
+
+// sceneWithNeedle builds the scene with the needle drawn in needleBox (none when nil), under the
+// text and the station list as on the built-in dial.
+func (u *loadedUserTheme) sceneWithNeedle(spec ScreenSpec, stations []Station, np nowPlayingView, needleBox *[4]float64) addonapi.Block {
 	panelName := u.activePanelImage(np)
 	hasPanel := panelName != ""
 
@@ -150,6 +241,11 @@ func (u *loadedUserTheme) buildScene(spec ScreenSpec, stations []Station, np now
 	trackBlock.MaxLines = 2
 
 	var slots []addonapi.Slot
+	if needleBox != nil && u.NeedleName != "" {
+		img := addonapi.ImageNamed(u.NeedleName)
+		img.Fit = "cover"
+		slots = append(slots, addonapi.CanvasSlot(slotNeedleID, needleBox[0], needleBox[1], needleBox[2], needleBox[3], img))
+	}
 	addText := func(id string, box [4]float64, b addonapi.Block, col string) {
 		if col != "" {
 			slots = append(slots, addonapi.CanvasSlot(id, box[0], box[1], box[2], box[3], b, col))
@@ -366,19 +462,19 @@ func validateThemeFolderName(name string) error {
 	return addonapi.ValidLibraryPath(name)
 }
 
-func validateThemeImageFilename(role, fname string) error {
+func validateThemeImageFilename(field, fname string) error {
 	if fname == "" {
 		return nil
 	}
 	if strings.HasPrefix(fname, ".") || strings.ContainsAny(fname, `/\:`) {
-		return fmt.Errorf("images.%s %q must be a plain file name in the theme folder", role, fname)
+		return fmt.Errorf("%s %q must be a plain file name in the theme folder", field, fname)
 	}
 	if strings.ContainsFunc(fname, unicode.IsControl) || addonapi.HasHidden(fname) {
-		return fmt.Errorf("images.%s %q holds hidden or control characters", role, fname)
+		return fmt.Errorf("%s %q holds hidden or control characters", field, fname)
 	}
 	ext := strings.ToLower(path.Ext(fname))
 	if ext != ".png" && ext != ".jpg" && ext != ".jpeg" {
-		return fmt.Errorf("images.%s %q must be a .png, .jpg, or .jpeg file", role, fname)
+		return fmt.Errorf("%s %q must be a .png, .jpg, or .jpeg file", field, fname)
 	}
 	return addonapi.ValidLibraryPath(fname)
 }
@@ -436,19 +532,89 @@ func validateUserThemeConfig(cfg *userThemeConfig) (ground uint32, hasGround boo
 		return 0, false, fmt.Errorf("theme.json text_sizes.subtitle %q must be one of: %s",
 			cfg.TextSizes.Subtitle, strings.Join(addonapi.TextSizes, ", "))
 	}
-	if err := validateThemeImageFilename("background", cfg.Images.Background); err != nil {
+	if err := validateThemeImageFilename("images.background", cfg.Images.Background); err != nil {
 		return 0, false, err
 	}
-	if err := validateThemeImageFilename("header", cfg.Images.Header); err != nil {
+	if err := validateThemeImageFilename("images.header", cfg.Images.Header); err != nil {
 		return 0, false, err
 	}
-	if err := validateThemeImageFilename("playing", cfg.Images.Playing); err != nil {
+	if err := validateThemeImageFilename("images.playing", cfg.Images.Playing); err != nil {
 		return 0, false, err
 	}
-	if err := validateThemeImageFilename("idle", cfg.Images.Idle); err != nil {
+	if err := validateThemeImageFilename("images.idle", cfg.Images.Idle); err != nil {
+		return 0, false, err
+	}
+	if err := validateUserNeedle(cfg.Needle); err != nil {
 		return 0, false, err
 	}
 	return ground, hasGround, nil
+}
+
+// validateUserNeedle checks the needle block's numbers on their own; the checks that need the
+// needle picture's size are in placeUserNeedle.
+func validateUserNeedle(n *userThemeNeedle) error {
+	if n == nil {
+		return nil
+	}
+	if n.Image == "" {
+		return fmt.Errorf("needle.image is missing")
+	}
+	if err := validateThemeImageFilename("needle.image", n.Image); err != nil {
+		return err
+	}
+	if n.Show5 == nil && n.Show8 == nil && n.Spot == nil {
+		return fmt.Errorf("needle has no show5, show8, or spot block")
+	}
+	if n.AnchorX != nil && *n.AnchorX < 0 {
+		return fmt.Errorf("needle.anchor_x %d must not be negative", *n.AnchorX)
+	}
+	for _, sizeKey := range []string{"show5", "show8", "spot"} {
+		sc := n.scaleFor(sizeKey)
+		if sc == nil {
+			continue
+		}
+		res := userThemeScreenRes[sizeKey]
+		switch {
+		case sc.X88 == nil || sc.X108 == nil || sc.Y == nil:
+			return fmt.Errorf("needle.%s needs x88, x108, and y", sizeKey)
+		case *sc.X88 >= *sc.X108:
+			return fmt.Errorf("needle.%s x88 (%d) must be left of x108 (%d)", sizeKey, *sc.X88, *sc.X108)
+		case *sc.X88 < 0 || *sc.X108 > res[0]:
+			return fmt.Errorf("needle.%s x88 and x108 must be inside the %dx%d screen (0 to %d)",
+				sizeKey, res[0], res[1], res[0])
+		case *sc.Y < 0 || *sc.Y >= res[1]:
+			return fmt.Errorf("needle.%s y (%d) must be inside the %dx%d screen (0 to %d)",
+				sizeKey, *sc.Y, res[0], res[1], res[1]-1)
+		}
+	}
+	return nil
+}
+
+// placeUserNeedle places the needle for sizeKey from its picture's pixel size w x h, refusing a
+// needle that would leave the screen anywhere from 88.0 to 108.0.
+func placeUserNeedle(n *userThemeNeedle, sizeKey string, w, h int) (*loadedNeedle, error) {
+	sc := n.scaleFor(sizeKey)
+	res := userThemeScreenRes[sizeKey]
+	anchor := w / 2
+	if n.AnchorX != nil {
+		anchor = *n.AnchorX
+		if anchor > w {
+			return nil, fmt.Errorf("needle.anchor_x %d is past the needle picture's width (%d)", anchor, w)
+		}
+	}
+	ln := &loadedNeedle{Res: res, X88: *sc.X88, X108: *sc.X108, Y: *sc.Y, AnchorX: anchor, W: w, H: h}
+	if left := ln.X88 - anchor; left < 0 {
+		return nil, fmt.Errorf("needle.%s: at 88.0 the needle starts at x=%d, left of the screen", sizeKey, left)
+	}
+	if right := ln.X108 - anchor + w; right > res[0] {
+		return nil, fmt.Errorf("needle.%s: at 108.0 the needle ends at x=%d, past the screen's right edge (%d)",
+			sizeKey, right, res[0])
+	}
+	if bottom := ln.Y + h; bottom > res[1] {
+		return nil, fmt.Errorf("needle.%s: the %d px tall needle at y=%d ends at y=%d, below the screen (%d)",
+			sizeKey, h, ln.Y, bottom, res[1])
+	}
+	return ln, nil
 }
 
 // checkUserImage checks an image from its header only and says what it takes in RAM decoded (four
@@ -637,7 +803,7 @@ func loadUserTheme(ctx context.Context, api deviceAPI, reader libraryFileReader,
 	if err := validateThemeFolderName(folder); err != nil {
 		return nil, err
 	}
-	// A load (for Save and for Test alike) reads up to four images and decodes the background once;
+	// A load (for Save and for Test alike) reads up to five images (four roles and a needle) and decodes the background once;
 	// hand that memory back right away, so a second load does not stack on the first's garbage and
 	// the add-on stays well inside its memory budget.
 	defer debug.FreeOSMemory()
@@ -711,6 +877,15 @@ func loadUserTheme(ctx context.Context, api deviceAPI, reader libraryFileReader,
 		{slotName: "ut_playing", filename: cfg.Images.Playing, target: &loaded.PlayingName},
 		{slotName: "ut_idle", filename: cfg.Images.Idle, target: &loaded.IdleName},
 	}
+	// The needle is read only on a screen size it has a block for; elsewhere it is not drawn.
+	sizeKey := spec.sizeKey()
+	if cfg.Needle != nil {
+		if cfg.Needle.scaleFor(sizeKey) != nil {
+			roles = append(roles, imageRole{slotName: "ut_needle", filename: cfg.Needle.Image, target: &loaded.NeedleName})
+		} else {
+			loaded.NeedleSkipped = sizeKey
+		}
+	}
 
 	byFilename := map[string]string{}
 	totalCost := 0
@@ -749,6 +924,18 @@ func loadUserTheme(ctx context.Context, api deviceAPI, reader libraryFileReader,
 		*role.target = role.slotName
 	}
 
+	if loaded.NeedleName != "" {
+		// Header only, as checkUserImage: the size the needle is drawn at.
+		nc, _, err := image.DecodeConfig(bytes.NewReader(loaded.Images[loaded.NeedleName]))
+		if err != nil {
+			return nil, fmt.Errorf("image %q could not be read: %w", cfg.Needle.Image, err)
+		}
+		loaded.Needle, err = placeUserNeedle(cfg.Needle, sizeKey, nc.Width, nc.Height)
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	// Validate the assembled look scene (both idle and playing states) with addonapi.ValidLook
 	// so layout bounds, Spot circle containment, reserved zones, budget, and 4.5:1 WCAG contrast
 	// are enforced strictly before activating the theme.
@@ -773,17 +960,36 @@ func loadUserTheme(ctx context.Context, api deviceAPI, reader libraryFileReader,
 		}
 	}
 	sampleStations := []Station{{Name: "Sample FM"}}
-	for _, np := range []nowPlayingView{
-		{playing: false, station: "Radio", subtitle: "Tap a station to play", activeIndex: -1},
-		{playing: true, station: "Sample FM", subtitle: "Artist — Track", activeIndex: 0},
-	} {
-		scene := loaded.buildScene(spec, sampleStations, np)
+	idle := nowPlayingView{playing: false, station: "Radio", subtitle: "Tap a station to play", activeIndex: -1}
+	playing := nowPlayingView{playing: true, station: "Sample FM", subtitle: "Artist — Track", activeIndex: 0}
+	validScene := func(scene addonapi.Block) error {
 		lookRaw, err := addonapi.Marshal(scene)
 		if err != nil {
-			return nil, fmt.Errorf("marshal theme scene: %w", err)
+			return fmt.Errorf("marshal theme scene: %w", err)
 		}
-		if err := addonapi.ValidLook(lookRaw, checkImages, opts); err != nil {
+		return addonapi.ValidLook(lookRaw, checkImages, opts)
+	}
+	for _, np := range []nowPlayingView{idle, playing} {
+		if err := validScene(loaded.sceneWithNeedle(spec, sampleStations, np, nil)); err != nil {
 			return nil, fmt.Errorf("theme fails display validation: %w", err)
+		}
+	}
+	if loaded.Needle != nil {
+		// The needle parked at 88.0 (idle), at 108.0 (playing), and the whole box it sweeps between
+		// them: a reserved zone between the ends (the Show's top-center status pill) is caught too.
+		at88, at108, sweep := loaded.Needle.box(dialMinMHz), loaded.Needle.box(dialMaxMHz), loaded.Needle.sweep()
+		for _, c := range []struct {
+			where string
+			np    nowPlayingView
+			box   *[4]float64
+		}{
+			{"at 88.0", idle, &at88},
+			{"at 108.0", playing, &at108},
+			{"between 88.0 and 108.0", playing, &sweep},
+		} {
+			if err := validScene(loaded.sceneWithNeedle(spec, sampleStations, c.np, c.box)); err != nil {
+				return nil, fmt.Errorf("needle.%s fails display validation %s: %w", sizeKey, c.where, err)
+			}
 		}
 	}
 

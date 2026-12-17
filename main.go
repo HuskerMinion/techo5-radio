@@ -357,7 +357,7 @@ func (c *controller) syncThemeImages(ctx context.Context, np nowPlayingView) (ch
 			c.uploadedContent[name] = themeKey + ":" + name
 		}
 		c.lastThemeKey = themeKey
-		debug.FreeOSMemory() // the encoded copies image.put made of up to four images
+		debug.FreeOSMemory() // the encoded copies image.put made of up to five images
 		return true, nil
 	}
 	return c.syncBuiltinImages(ctx, np)
@@ -714,7 +714,7 @@ func (c *controller) handleSettingsTest(ctx context.Context, test addonapi.Setti
 				reply(false, fmt.Sprintf("Theme %q: %v%s", themeRaw, err, extra))
 				return
 			}
-			themeDesc = fmt.Sprintf("user theme %q", loaded.displayName())
+			themeDesc = fmt.Sprintf("user theme %q%s", loaded.displayName(), loaded.needleNote())
 		}
 	}
 

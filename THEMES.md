@@ -19,6 +19,8 @@ station list placed in each theme's station-list box.
 - Move a transparent tuning needle sprite (`needle_<size>.png`) across the FM scale by updating
   its canvas slot position without re-uploading any image, and overlay a pressed preset key
   (`key_<size>_N.png`) or highlighted jukebox card (`card_<size>_<label>.png`) at its pixel box.
+  User themes can move a needle of their own the same way, calibrated in `theme.json` to the FM
+  scale painted on their background.
 - Choose any of TECHO5's 11 shipped font families (`inter`, `museomoderno`, `exo`, `overpass`,
   `saira`, `comicneue`, `opensans`, `googlesansflex`, `gomono`, `antonio`, `c64`).
 - Render readable text over textured 3D art: omitting an explicit hex color lets `look1` apply
@@ -47,6 +49,16 @@ station list placed in each theme's station-list box.
   hidden for night mode or screen off.
 - **Mimic a numeric keypad:** TECHO5's scene validator refuses layouts resembling a PIN pad, so
   preset and selection buttons always pair codes with descriptive station names.
+- **Bend or rotate a needle:** a needle (built-in or user) slides left and right along a straight,
+  evenly spaced `88`–`108` scale at one height; it cannot turn on a pivot, follow a curved dial,
+  or use a scale that is not linear in frequency. A user theme has one needle picture for every
+  screen size, drawn at its own pixel size.
+- **Add preset keys or jukebox cards to a user theme:** user themes get a background, up to three
+  panel images (`header`, `playing`, `idle`), and a needle; the pressed-key and lit-card overlays
+  are drawn from the built-in themes' own art only.
+- **Move the text or station buttons in a user theme freely:** their places come from the theme's
+  `layout` (`classic`, `banner`, `split`, `marquee`, or `minimal`); a user theme picks the layout,
+  font, colors, text sizes and pictures, and paints its art around them.
 
 ---
 
@@ -159,3 +171,20 @@ are original to this repository. See each `art/<theme>/ASSETS.md` for map-level 
 Owners can add custom themes without writing code by placing folders with `theme.json` and
 PNG/JPEG artwork in the folder assigned to the add-on's **`themes`** library. See
 [README.md](README.md#user-themes) for the folder layout, schema, limits, and a complete example.
+
+A user theme can:
+
+- Use any full-screen background picture of its own (drawn `cover` on every screen size).
+- Show a panel picture that changes between playing and stopped (`header`, `playing`, `idle`).
+- Pick one of five layouts for the station name, track line, and station buttons, one of the
+  shipped fonts, its own `#rrggbb` text colors (checked at 4.5:1 contrast), and text sizes.
+- Move a tuning needle of its own along an FM scale painted on its background, placed by the playing
+  station's frequency and parked at `88.0` when stopped, as the built-in dial does. Its `needle`
+  block gives the picture and, for each screen size it supports, the pixel positions of the `88`
+  and `108` marks and the needle's top (see
+  [Adding a tuning needle](README.md#adding-a-tuning-needle)). A screen size without a block shows
+  the theme without a needle.
+
+Every user theme is checked strictly before it is used (the same `look1` checks as the built-in
+themes, with the needle checked at every position from `88.0` to `108.0`); a theme that fails any
+check falls back to **Retro Dial Radio** and **Test** names the reason.
